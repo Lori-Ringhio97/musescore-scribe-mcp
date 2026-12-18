@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+
+# Release archives are published as GitHub releases, not committed
+dist/
+
+# Local configuration and secrets
+.env
+.session-token
+.musescore-mcp-token
+*.qml.previous
+.claude/
+
+# Runtime and test output
+workspace/
+*.log
+*.partial
+.coverage
+coverage.xml
+htmlcov/
+gui-report.json
+
+# Scores, scans and exports never go in the repository; the tests make their own
+*.mscz
+*.mscx
+*.mxl
+*.musicxml
+*.mid
+*.midi
+*.pdf
+*.png
+*.svg
+*.wav
+*.mp3
+*.ogg
+*.flac
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

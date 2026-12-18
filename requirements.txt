@@ -1,0 +1,10 @@
+mcp[cli]>=2.0,<3
+pydantic>=2.12,<3
+websockets>=15,<17
+
+# Optional: the six page tools (measure_score_page, read_score_staff,
+# render_score_staff, evaluate_score_reading, measure_score_hairpin,
+# render_score_band) need numpy, and poppler's pdftoppm to rasterize a PDF
+# page. Without them the server starts and registers everything else; those
+# six tools simply do not appear.
+numpy>=1.26

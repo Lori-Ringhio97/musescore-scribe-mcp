@@ -1,0 +1,25 @@
+name: Feature request
+description: Something the server or the plugin should do
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+      description: >
+        The musical task, in your own words: what you would ask the assistant,
+        and what you expect to get back.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What happens now
+      description: What the assistant does today, or which tool comes closest.
+  - type: textarea
+    id: notation
+    attributes:
+      label: Notation involved (optional)
+      description: >
+        The marks, instruments or layout this is about. Attach a small example
+        only if you own it or it is in the public domain.

@@ -1,0 +1,14 @@
+-r requirements.txt
+
+# Test runner and coverage. Upper bounds keep a new major release from breaking
+# CI without a deliberate upgrade.
+pytest>=8,<10
+pytest-cov>=6,<9
+coverage>=7,<9
+
+# Lint and type check. Both are run by scripts/quality_gate.py and by CI.
+ruff>=0.9,<1
+mypy>=1.14,<3
+
+# Building the release artifacts.
+build>=1.2,<2

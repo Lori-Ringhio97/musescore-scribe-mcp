@@ -1,0 +1,40 @@
+name: Bug report
+description: Something does not work as it should
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked for, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Output of check_musescore_setup
+      description: >
+        Ask your assistant to run the tool `check_musescore_setup` and paste its
+        answer here (or run `.venv/bin/python scripts/doctor.py`, on Windows
+        `.\.venv\Scripts\python.exe scripts\doctor.py`). It contains no score
+        and no secret.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client
+      placeholder: Claude Desktop, Claude Code, ChatGPT desktop app, Codex, Cursor, ...
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
+      placeholder: Ubuntu 24.04, macOS 15, Windows 11, ...
+  - type: textarea
+    id: files
+    attributes:
+      label: A file that shows it (optional)
+      description: >
+        Attach a small score that reproduces the problem, only if you own it or it
+        is in the public domain.
