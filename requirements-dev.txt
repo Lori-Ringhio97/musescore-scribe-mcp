@@ -2,13 +2,13 @@
 
 # Test runner and coverage. Upper bounds keep a new major release from breaking
 # CI without a deliberate upgrade.
-pytest>=8,<10
-pytest-cov>=6,<9
-coverage>=7,<9
+pytest>=9.2.0,<10
+pytest-cov>=7.1.0,<9
+coverage>=7.16.2,<9
 
 # Lint and type check. Both are run by scripts/quality_gate.py and by CI.
-ruff>=0.9,<1
-mypy>=1.14,<3
+ruff>=0.17.7,<1
+mypy>=2.4.1,<3
 
 # Building the release artifacts.
-build>=1.2,<2
+build>=1.6.1,<2
