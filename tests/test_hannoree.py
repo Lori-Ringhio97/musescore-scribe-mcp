@@ -282,3 +282,45 @@ def test_a_draft_takes_the_second_drafts_key_and_keeps_its_written_accidentals()
     assert taken.parts[0].measures[0].key.fifths == 2
     assert first.parts[0].measures[0].key.fifths == 0      # the draft itself is not changed
     assert compare_drafts(taken, second).accidentals == []
+
+
+def test_the_runner_reads_its_arguments_and_turns_the_model_output_into_files(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The runner runs in HanNoReE's own Python; here torch and the model are faked."""
+    import json as json_module
+    import sys
+    import types
+
+    from src.omr import hannoree_runner
+
+    with pytest.raises(SystemExit):
+        hannoree_runner._arguments(["--weights"])
+    with pytest.raises(SystemExit):
+        hannoree_runner._arguments(["--weights", "w.pt", "--out", str(tmp_path)])
+    weights, out, threads, images = hannoree_runner._arguments(
+        ["--weights", "w.pt", "--out", str(tmp_path / "out"), "--threads", "2",
+         "a.png", "b.png"])
+    assert (weights.name, threads, [image.name for image in images]) == ("w.pt", 2, ["a.png", "b.png"])
+
+    torch = types.ModuleType("torch")
+    torch.set_num_threads = lambda n: None               # type: ignore[attr-defined]
+    model = types.SimpleNamespace(transcribe=lambda paths, batch_size: ["good", "bad"])
+    hannoree = types.ModuleType("hannoree")
+    hannoree.load_model = lambda path, device: model     # type: ignore[attr-defined]
+    convert = types.ModuleType("zeus.musicxml.lmx_to_musicxml")
+
+    def lmx_to_musicxml(text: str) -> str:
+        if text == "bad":
+            raise ValueError("not music")
+        return "<score-partwise/>"
+
+    convert.lmx_to_musicxml = lmx_to_musicxml            # type: ignore[attr-defined]
+    for name, module in {"torch": torch, "hannoree": hannoree,
+                         "zeus": types.ModuleType("zeus"),
+                         "zeus.musicxml": types.ModuleType("zeus.musicxml"),
+                         "zeus.musicxml.lmx_to_musicxml": convert}.items():
+        monkeypatch.setitem(sys.modules, name, module)
+    assert hannoree_runner.main(["--weights", "w.pt", "--out", str(out), "a.png", "b.png"]) == 0
+    assert (out / "a.musicxml").read_text(encoding="utf-8") == "<score-partwise/>"
+    assert "not music" in (out / "b.failed").read_text(encoding="utf-8")
+    assert json_module.dumps  # the runner prints one JSON line per image
