@@ -190,7 +190,7 @@ def run_hannoree(install: HannoreeInstall, images: list[Path], output: Path, *,
                  str(install.weights), "--out", str(output), *(str(image) for image in images)]
     try:
         process = subprocess.Popen(arguments, cwd=install.home, stdout=subprocess.PIPE,
-                                   stderr=subprocess.PIPE, text=True,
+                                   stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace",
                                    start_new_session=os.name != "nt")
     except OSError as error:
         raise RecognizerError(f"HanNoReE could not be started: {error}") from error

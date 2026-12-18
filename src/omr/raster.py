@@ -166,7 +166,7 @@ class PageSource:
         pdfinfo = shutil.which("pdfinfo")
         if pdfinfo:
             listed = subprocess.run([pdfinfo, str(self.path)], capture_output=True,
-                                    text=True, check=False)
+                                    text=True, encoding="utf-8", errors="replace", check=False)
             found = re.search(r"^Pages:\s+(\d+)", listed.stdout, re.MULTILINE)
             if found:
                 return int(found.group(1))

@@ -100,7 +100,7 @@ def main() -> int:
         # no summary line at all: override them, so the counts can be read
         done = subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider",
                                "-o", "addopts=", "-q", "-rs", "tests"], cwd=ROOT,
-                              env=environment, capture_output=True, text=True, check=False)
+                              env=environment, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
         summary = [line for line in done.stdout.splitlines() if re.search(
             r"\b(passed|failed|error|skipped)\b", line)]
         if not summary:

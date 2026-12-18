@@ -93,7 +93,7 @@ def _page_count(source: Path) -> int:
     pdfinfo = shutil.which("pdfinfo")
     if pdfinfo:
         try:
-            listed = subprocess.run([pdfinfo, str(source)], capture_output=True, text=True,
+            listed = subprocess.run([pdfinfo, str(source)], capture_output=True, text=True, encoding="utf-8", errors="replace",
                                     check=False, timeout=PAGE_COUNT_TIMEOUT)
         except subprocess.TimeoutExpired as error:
             raise RecognizerError(f"pdfinfo did not count {source.name}'s pages within "

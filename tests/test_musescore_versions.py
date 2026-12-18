@@ -7,6 +7,7 @@ import stat
 from pathlib import Path
 
 from src.musescore_versions import VERIFIED, Versions, status, version_key
+from tests.conftest import posix_only
 
 
 def _fake(directory: Path, name: str, version: str) -> Path:
@@ -25,6 +26,7 @@ def _versions(tmp_path: Path, *installed: tuple[str, str]) -> Versions:
                     locations=(str(folder / "*.AppImage"),), names=(), search_path=False)
 
 
+@posix_only
 def test_the_newest_installation_is_chosen(tmp_path: Path) -> None:
     """An update installs a new AppImage beside the old one; the new one is used."""
     versions = _versions(tmp_path, ("MuseScore-4.6.2.AppImage", "4.6.2"),
@@ -35,6 +37,7 @@ def test_the_newest_installation_is_chosen(tmp_path: Path) -> None:
     assert chosen.version == "4.8.0"
 
 
+@posix_only
 def test_a_named_executable_overrides_the_choice(tmp_path: Path) -> None:
     versions = _versions(tmp_path, ("MuseScore-4.8.0.AppImage", "4.8.0"))
     older = _fake(tmp_path, "mscore-old", "4.5.0")
@@ -55,6 +58,7 @@ def test_a_link_and_its_target_count_once(tmp_path: Path) -> None:
     assert len(versions.candidates()) == 1
 
 
+@posix_only
 def test_versions_are_cached_until_the_file_changes(tmp_path: Path) -> None:
     versions = _versions(tmp_path, ("MuseScore-4.7.4.AppImage", "4.7.4"))
     program = tmp_path / "opt" / "MuseScore-4.7.4.AppImage"
@@ -85,6 +89,7 @@ def test_version_numbers_compare_as_numbers() -> None:
     assert version_key("4.7") < version_key("4.7.4")
 
 
+@posix_only
 def test_a_musescore_on_the_path_is_found_by_its_own_name(tmp_path: Path, monkeypatch) -> None:
     """An AppImage dropped in a folder on the PATH, with no link to it."""
     folder = tmp_path / "bin"
@@ -118,6 +123,7 @@ def _appimage(directory: Path, version: str) -> Path:
     return path
 
 
+@posix_only
 def test_an_appimage_that_cannot_mount_is_run_unpacked(tmp_path: Path, monkeypatch) -> None:
     """Started with no new privileges, an AppImage cannot mount itself: unpack it."""
     from src import musescore_versions as module
@@ -152,6 +158,7 @@ def test_an_appimage_that_cannot_mount_is_run_unpacked(tmp_path: Path, monkeypat
     assert module.launcher(str(image), folder=folder) == str(image.resolve())
 
 
+@posix_only
 def test_a_version_that_could_not_be_read_is_asked_again(tmp_path: Path, monkeypatch) -> None:
     """A failed answer - FUSE refusing, a copy still being written - is not kept."""
     from src import musescore_versions as module

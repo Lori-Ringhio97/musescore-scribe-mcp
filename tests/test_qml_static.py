@@ -70,7 +70,8 @@ def run_node(source: str, *options: str) -> subprocess.CompletedProcess[str]:
     with tempfile.TemporaryDirectory(prefix="qml-static-") as folder:
         path = Path(folder) / "bridge.js"
         path.write_text(source, encoding="utf-8")
-        return subprocess.run(["node", *options, str(path)], capture_output=True, text=True)
+        return subprocess.run(["node", *options, str(path)], capture_output=True,
+                              text=True, encoding="utf-8")
 
 
 def extract_function(text: str, name: str) -> str:

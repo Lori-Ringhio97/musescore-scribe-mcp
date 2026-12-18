@@ -126,37 +126,37 @@ def main() -> int:
 
         async def main_async() -> dict[str, Any]:
             with anyio.fail_after(args.timeout):
-                async with stdio_client(parameters) as (read, write):
-                    async with ClientSession(read, write) as session:
-                        initialized = await session.initialize()
-                        listing = await session.list_tools()
-                        names = sorted(tool.name for tool in listing.tools)
-                        if PROBE_TOOL not in names:
-                            raise SystemExit(
-                                f"the server did not expose {PROBE_TOOL!r}; it "
-                                f"listed {len(names)} tool(s)."
-                            )
-                        for probe in (PROBE_TOOL, DOCUMENT_TOOL):
-                            called = await session.call_tool(probe, {})
-                            if called.is_error:
-                                text = called.content[0].text if called.content else ""
-                                raise SystemExit(f"{probe} failed: {text[:500]}")
-                        missing = [
-                            tool.name for tool in listing.tools if not tool.description
-                        ]
-                        if missing:
-                            raise SystemExit(
-                                f"{len(missing)} tool(s) have no description: "
-                                f"{missing[:5]}"
-                            )
-                        return {
-                            "server_name": initialized.server_info.name,
-                            "server_version": initialized.server_info.version,
-                            "protocol_version": str(initialized.protocol_version),
-                            "tool_count": len(names),
-                            "probe_tools": [PROBE_TOOL, DOCUMENT_TOOL],
-                            "command": [command, *arguments],
-                        }
+                async with stdio_client(parameters) as (read, write), \
+                        ClientSession(read, write) as session:
+                    initialized = await session.initialize()
+                    listing = await session.list_tools()
+                    names = sorted(tool.name for tool in listing.tools)
+                    if PROBE_TOOL not in names:
+                        raise SystemExit(
+                            f"the server did not expose {PROBE_TOOL!r}; it "
+                            f"listed {len(names)} tool(s)."
+                        )
+                    for probe in (PROBE_TOOL, DOCUMENT_TOOL):
+                        called = await session.call_tool(probe, {})
+                        if called.is_error:
+                            text = called.content[0].text if called.content else ""
+                            raise SystemExit(f"{probe} failed: {text[:500]}")
+                    missing = [
+                        tool.name for tool in listing.tools if not tool.description
+                    ]
+                    if missing:
+                        raise SystemExit(
+                            f"{len(missing)} tool(s) have no description: "
+                            f"{missing[:5]}"
+                        )
+                    return {
+                        "server_name": initialized.server_info.name,
+                        "server_version": initialized.server_info.version,
+                        "protocol_version": str(initialized.protocol_version),
+                        "tool_count": len(names),
+                        "probe_tools": [PROBE_TOOL, DOCUMENT_TOOL],
+                        "command": [command, *arguments],
+                    }
 
         report = anyio.run(main_async)
 

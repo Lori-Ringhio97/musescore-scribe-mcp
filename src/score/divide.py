@@ -1231,7 +1231,7 @@ def carry_mixer_track(mixer: Path, report: DivideReport) -> None:
     new_id, old_id = report.added_part, report.from_part
     if new_id is None or old_id is None:
         return
-    data = json.loads(mixer.read_text())
+    data = json.loads(mixer.read_text(encoding="utf-8"))
     tracks = data.get("tracks") or []
     source = next((item for item in tracks if str(item.get("partId")) == old_id), None)
     if source is None:

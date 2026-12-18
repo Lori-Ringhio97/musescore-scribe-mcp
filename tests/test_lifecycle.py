@@ -259,7 +259,7 @@ def test_close_fails_when_the_same_score_is_still_open(settings) -> None:
             "getStatus": {
                 "hasCurrentScore": True,
                 "currentScore": {
-                    "path": "/tmp/x.mscz",
+                    "path": str(Path("/tmp/x.mscz")),   # as state() spells it
                     "scoreName": "Test",
                     "measures": 4,
                 },

@@ -397,7 +397,7 @@ def seed_mixer(mixer: Path, tree: ET.ElementTree, names: list[str]) -> None:
     score = root.find("Score") if root is not None else None
     if score is None:
         return
-    data = json.loads(mixer.read_text())
+    data = json.loads(mixer.read_text(encoding="utf-8"))
     tracks = data.get("tracks") or []
     if not tracks:
         return

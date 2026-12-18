@@ -201,7 +201,7 @@ def main() -> int:
         completed = subprocess.run(
             [executable, "-o", str(target), str(source)],
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8", errors="replace",
             timeout=args.timeout,
             env=env,
             check=False,
@@ -213,7 +213,7 @@ def main() -> int:
         observed = parse_mscx(target)
 
     version = subprocess.run(
-        [executable, "--version"], capture_output=True, text=True, check=False
+        [executable, "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False
     ).stdout.strip().splitlines()
     musescore_version = version[-1] if version else "unknown"
 

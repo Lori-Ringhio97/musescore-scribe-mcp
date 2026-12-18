@@ -30,7 +30,7 @@ from src.tempo import (
     standard_bpm,
     tempo_change,
 )
-from tests.conftest import build_score, real_musescore
+from tests.conftest import build_score, posix_only, real_musescore
 
 
 # ------------------------------------------------------------------ the table
@@ -226,6 +226,7 @@ def test_the_frame_is_written_into_the_text_musescore_made(tmp_path: Path) -> No
 
 
 # ------------------------------------------------------------------ an old file
+@posix_only
 def test_a_file_musescore_will_not_open_as_it_stands_is_opened_anyway(
         tmp_path: Path, make_settings) -> None:
     script = tmp_path / "mscore"

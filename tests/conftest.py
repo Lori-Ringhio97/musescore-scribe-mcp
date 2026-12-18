@@ -28,6 +28,13 @@ from src.models import (  # noqa: E402
 from src.score.initializer import build_initialized_score  # noqa: E402
 from src.score.workspace import ScoreWorkspace  # noqa: E402
 
+#: A test that stands in for MuseScore (or another program) with a POSIX shell
+#: script, or relies on a POSIX file permission, cannot run on Windows.
+posix_only = pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="stands in for a program with a POSIX shell script or permission bits",
+)
+
 
 def real_musescore() -> str | None:
     """The MuseScore the real-MuseScore tests run: the one the plugin would use.

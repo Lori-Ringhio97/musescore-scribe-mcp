@@ -116,7 +116,7 @@ class Harness:
         """
         await self.client.close()
         completed = subprocess.run(
-            self.restart_command, capture_output=True, text=True, timeout=240, check=False
+            self.restart_command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240, check=False
         )
         if completed.returncode != 0:
             raise AssertionError(
@@ -1141,7 +1141,7 @@ async def check_mcp_server(harness: Harness) -> dict[str, Any]:
         [sys.executable, "-c", script],
         cwd=str(ROOT),
         capture_output=True,
-        text=True,
+        text=True, encoding="utf-8", errors="replace",
         timeout=180,
         env={**os.environ, "PYTHONPATH": str(ROOT)},
     )

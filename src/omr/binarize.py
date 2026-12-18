@@ -133,7 +133,8 @@ def paper_level(pixels: np.ndarray, *, block: int | None = None,
     grid = np.percentile(tiles.reshape(rows, cols, block * block), quantile,
                          axis=2).astype(np.float32)
     framed = np.pad(grid, 1, mode="edge")
-    grid = sum(framed[a:a + rows, b:b + cols] for a in range(3) for b in range(3)) / 9.0
+    grid = np.add.reduce(
+        [framed[a:a + rows, b:b + cols] for a in range(3) for b in range(3)]) / 9.0
     # each pixel between the centres of the four blocks around it
     y = np.clip((np.arange(height) + 0.5) / block - 0.5, 0, rows - 1)
     x = np.clip((np.arange(width) + 0.5) / block - 0.5, 0, cols - 1)

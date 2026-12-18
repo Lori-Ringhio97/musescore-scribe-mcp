@@ -111,10 +111,9 @@ def run_runtime(workspace: Path, body, *, module: bool = False, timeout: float =
             with anyio.fail_after(timeout):
                 async with stdio_client(
                     stdio_parameters(workspace, module=module, port=port)
-                ) as (read, write):
-                    async with ClientSession(read, write) as session:
-                        await session.initialize()
-                        return await body(Runtime(session))
+                ) as (read, write), ClientSession(read, write) as session:
+                    await session.initialize()
+                    return await body(Runtime(session))
 
         return anyio.run(main)
 

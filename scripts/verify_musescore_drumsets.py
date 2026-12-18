@@ -244,7 +244,7 @@ def main() -> int:
         completed = subprocess.run(
             [musescore, "-o", str(target), str(source)],
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8", errors="replace",
             timeout=args.timeout,
             env=environment,
             check=False,

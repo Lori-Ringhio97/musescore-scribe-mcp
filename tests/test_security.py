@@ -162,7 +162,8 @@ def test_payload_limit_is_bounded_on_both_sides(tmp_path: Path, monkeypatch) -> 
     # The QML bridge enforces the same ceiling, so the value is clamped rather
     # than allowed to exceed what the other side accepts.
     assert settings.max_websocket_payload_bytes == DEFAULT_MAX_PAYLOAD_BYTES
-    qml = (Path(__file__).resolve().parents[1] / "musescore-mcp-websocket.qml").read_text()
+    qml = (Path(__file__).resolve().parents[1] / "musescore-mcp-websocket.qml").read_text(
+        encoding="utf-8")
     assert "maximumMessageBytes: 8 * 1024 * 1024" in qml
 
 

@@ -77,7 +77,7 @@ def convert(executable: str, source: Path, target: Path, *, timeout: float) -> d
     completed = subprocess.run(
         [executable, "-o", str(target), str(source)],
         capture_output=True,
-        text=True,
+        text=True, encoding="utf-8", errors="replace",
         timeout=timeout,
         env=environment,
         check=False,
@@ -223,7 +223,7 @@ def main() -> int:
 
     executable = find_musescore(args.musescore)
     version = subprocess.run(
-        [executable, "--version"], capture_output=True, text=True, check=False
+        [executable, "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False
     ).stdout.strip().splitlines()
     selected = args.fixture or sorted(FIXTURES)
 

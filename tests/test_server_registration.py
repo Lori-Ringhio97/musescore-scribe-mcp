@@ -237,10 +237,13 @@ def test_the_parameter_table_describes_only_real_parameters(
     from src.tools.parameters import DESCRIPTIONS, OVERRIDES
 
     parameters: dict[str, dict[str, str]] = surface["parameters"]  # type: ignore[assignment]
+    ready, _reason = omr_available()
+    # without numpy or poppler the page tools are not registered at all
+    absent = set() if ready else PAGE_MEASUREMENT_TOOLS
     stale = sorted(f"{tool}.{name}" for tool, names in OVERRIDES.items()
+                   if tool not in absent
                    for name in names if name not in parameters.get(tool, {}))
     assert stale == [], "overrides for parameters no tool has"
-    ready, _reason = omr_available()
     if ready:
         used = {name for names in parameters.values() for name in names}
         assert sorted(set(DESCRIPTIONS) - used) == [], "descriptions no tool uses"

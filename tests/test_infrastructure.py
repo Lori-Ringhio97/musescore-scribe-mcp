@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import threading
 from pathlib import Path
 
@@ -63,6 +64,8 @@ def test_lock_creates_its_parent_directory(tmp_path: Path) -> None:
         assert (tmp_path / "nested" / "deeper").is_dir()
 
 
+@pytest.mark.skipif(sys.platform == "win32",
+                    reason="Windows refuses to read a byte range another handle has locked")
 def test_lock_file_records_the_owning_process(tmp_path: Path) -> None:
     path = tmp_path / "l.lock"
     lock = InterProcessLock(path, timeout=2)

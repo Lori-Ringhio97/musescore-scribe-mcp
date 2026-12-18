@@ -78,7 +78,7 @@ def find_audiveris(explicit: str | None = None) -> list[str] | None:
     if flatpak:
         try:
             listed = subprocess.run([flatpak, "info", FLATPAK_ID], capture_output=True,
-                                    text=True, check=False, timeout=FLATPAK_TIMEOUT)
+                                    text=True, encoding="utf-8", errors="replace", check=False, timeout=FLATPAK_TIMEOUT)
         except subprocess.TimeoutExpired:
             return None             # a Flatpak that does not answer is not one to run
         if listed.returncode == 0:
@@ -125,7 +125,7 @@ def run_audiveris(command: list[str], source: Path, output: Path, *,
     environment.setdefault("JAVA_TOOL_OPTIONS", "-Djava.awt.headless=true")
     try:
         process = subprocess.Popen(arguments, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                   text=True, env=environment,
+                                   text=True, encoding="utf-8", errors="replace", env=environment,
                                    start_new_session=os.name != "nt")
     except OSError as error:
         raise RecognizerError(f"Audiveris could not be started: {error}") from error
@@ -230,7 +230,7 @@ def page_images(source: Path, pages: list[int], folder: Path, *, dpi: int = 300
         prefix = folder / f"page-{page}"
         result = subprocess.run([pdftoppm, "-r", str(int(dpi)), "-f", str(page), "-l", str(page),
                                  "-png", "-singlefile", str(source), str(prefix)],
-                                capture_output=True, text=True, check=False)
+                                capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
         image = prefix.with_suffix(".png")
         if result.returncode or not image.is_file():
             raise RecognizerError(f"page {page} could not be rendered: "
@@ -258,7 +258,7 @@ def run_copista(install: CopistaInstall, images: list[Path], output: Path, *,
         arguments += ["--detector", detector]
     try:
         process = subprocess.Popen(arguments, cwd=install.home, stdout=subprocess.PIPE,
-                                   stderr=subprocess.PIPE, text=True,
+                                   stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace",
                                    start_new_session=os.name != "nt")
     except OSError as error:
         raise RecognizerError(f"copisteria could not be started: {error}") from error

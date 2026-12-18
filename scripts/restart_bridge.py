@@ -91,7 +91,7 @@ def running_pids(executable: str) -> list[int]:
     pids = set(marked_pids())
     if path.name == "AppRun":
         completed = subprocess.run(
-            ["pgrep", "-f", f"{path.parent}/"], capture_output=True, text=True, check=False
+            ["pgrep", "-f", f"{path.parent}/"], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False
         )
         pids.update(int(line) for line in completed.stdout.split() if line.isdigit())
     return sorted(pids)
@@ -235,7 +235,7 @@ def main() -> int:
         completed = subprocess.run(
             [sys.executable, str(root / "scripts" / "install_plugin.py")],
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8", errors="replace",
             check=False,
         )
         if completed.returncode != 0:

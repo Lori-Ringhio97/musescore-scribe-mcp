@@ -246,7 +246,7 @@ class Versions:
         environment = dict(os.environ, QT_QPA_PLATFORM="offscreen")
         try:
             done = subprocess.run([launcher(str(real)), "--version"], capture_output=True,
-                                  text=True, timeout=timeout, env=environment, check=False)
+                                  text=True, encoding="utf-8", errors="replace", timeout=timeout, env=environment, check=False)
             found = re.search(r"\b(\d+\.\d+(?:\.\d+)?)\b", done.stdout + done.stderr)
             version = found.group(1) if found else None
         except (OSError, subprocess.TimeoutExpired):

@@ -90,7 +90,7 @@ def run(*command: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         command,
         capture_output=True,
-        text=True,
+        text=True, encoding="utf-8", errors="replace",
         env={**os.environ, "QT_QPA_PLATFORM": "offscreen"},
         timeout=1800,
     )
@@ -145,7 +145,7 @@ def part_pdfs(score: Path, into: Path) -> dict[str, Path]:
 
 def pdf_text(path: Path) -> str:
     result = subprocess.run(["pdftotext", "-layout", str(path), "-"],
-                            capture_output=True, text=True)
+                            capture_output=True, text=True, encoding="utf-8", errors="replace")
     return result.stdout
 
 

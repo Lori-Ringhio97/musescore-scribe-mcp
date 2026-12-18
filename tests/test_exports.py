@@ -20,6 +20,7 @@ from src.score.exports import (
     write_parts,
 )
 from src.score.renderer import MuseScoreRenderer
+from tests.conftest import posix_only
 
 
 def _fake_executable(tmp_path: Path, body: str) -> Path:
@@ -141,6 +142,7 @@ def test_a_payload_that_does_not_line_up_is_an_error(tmp_path: Path) -> None:
 
 
 # ------------------------------------------------------------------- the CLI
+@posix_only
 def test_the_parts_json_is_found_past_the_startup_banner(tmp_path: Path,
                                                          make_settings) -> None:
     """MuseScore prints its library paths before the JSON it was asked for."""
@@ -160,6 +162,7 @@ def test_a_cli_that_returns_no_json_is_reported(tmp_path: Path, make_settings) -
         asyncio.run(renderer.score_parts(tmp_path / "score.mscz"))
 
 
+@posix_only
 def test_a_bitrate_reaches_the_command_line(tmp_path: Path, make_settings) -> None:
     script = _fake_executable(
         tmp_path, 'echo "$@" > "$(dirname "$0")/argv.txt"\nprintf x > "$2"\n')
@@ -169,6 +172,7 @@ def test_a_bitrate_reaches_the_command_line(tmp_path: Path, make_settings) -> No
     assert "-b 192" in (tmp_path / "argv.txt").read_text()
 
 
+@posix_only
 def test_no_bitrate_leaves_the_command_line_alone(tmp_path: Path,
                                                   make_settings) -> None:
     script = _fake_executable(

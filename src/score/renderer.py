@@ -260,7 +260,7 @@ class MuseScoreRenderer:
             completed = subprocess.run(
                 command,
                 capture_output=True,
-                text=True,
+                text=True, encoding="utf-8",
                 # MuseScore's log is not always UTF-8 (a file name in another
                 # encoding, a Qt message): a byte that is not must not turn a
                 # failed export into an untyped decoding error

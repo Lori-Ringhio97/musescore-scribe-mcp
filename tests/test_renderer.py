@@ -14,7 +14,7 @@ import pytest
 from src.errors import MuseScoreExecutableNotFound, MuseScoreExportError
 from src.score.musicxml import write_musicxml
 from src.score.renderer import MuseScoreRenderer
-from tests.conftest import build_score, note, real_musescore
+from tests.conftest import build_score, note, posix_only, real_musescore
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,6 +53,7 @@ def test_candidate_on_path_is_found(tmp_path: Path, make_settings, monkeypatch) 
 
 
 # ------------------------------------------------------------------- exporting
+@posix_only
 def test_export_reports_the_written_file(tmp_path: Path, make_settings) -> None:
     script = _fake_executable(
         tmp_path,
@@ -71,6 +72,7 @@ def test_export_reports_the_written_file(tmp_path: Path, make_settings) -> None:
     assert target.exists()
 
 
+@posix_only
 def test_export_creates_the_output_directory(tmp_path: Path, make_settings) -> None:
     script = _fake_executable(
         tmp_path,
@@ -98,6 +100,7 @@ def test_export_failure_includes_the_diagnostics(tmp_path: Path, make_settings) 
     assert details["command"][0] == str(script.resolve())
 
 
+@posix_only
 def test_export_failure_with_output_that_is_not_utf8_is_still_reported(
         tmp_path: Path, make_settings) -> None:
     """A byte MuseScore's log cannot decode is replaced, not raised."""
@@ -134,6 +137,7 @@ def _pages(pages: int, code: int) -> str:
     return PAGES.replace("@PAGES@", str(pages)).replace("@CODE@", str(code))
 
 
+@posix_only
 def test_pages_left_by_a_longer_earlier_render_are_not_reported(
         tmp_path: Path, make_settings) -> None:
     """Five pages before, three now: pages 4 and 5 are not this render's."""
@@ -153,6 +157,7 @@ def test_pages_left_by_a_longer_earlier_render_are_not_reported(
     assert (target.parent / "score-5.png").exists(), "an earlier file is never deleted"
 
 
+@posix_only
 def test_a_single_file_left_from_before_does_not_hide_the_pages(
         tmp_path: Path, make_settings) -> None:
     """``score.png`` from an older export must not stand in for this one's pages."""
@@ -180,6 +185,7 @@ def test_nothing_new_written_is_a_failure_even_with_old_files_there(
         asyncio.run(renderer.export(source, target))
 
 
+@posix_only
 def test_an_export_written_before_a_crash_on_exit_succeeds_with_a_warning(
         tmp_path: Path, make_settings) -> None:
     """MuseScore 4.7 can write the file and then abort while shutting down."""
@@ -203,6 +209,7 @@ def test_export_timeout_is_reported(tmp_path: Path, make_settings) -> None:
         asyncio.run(renderer.export(source, tmp_path / "out.pdf"))
 
 
+@posix_only
 def test_non_executable_candidate_is_not_treated_as_the_binary(
     tmp_path: Path, make_settings
 ) -> None:

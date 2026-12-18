@@ -112,7 +112,7 @@ def inspect_entries(archive: Path) -> tuple[list[str], list[str]]:
 def run(command: list[str], *, cwd: Path, environment: dict[str, str] | None = None,
         timeout: float = 1800.0) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        command, cwd=cwd, env=environment, text=True, capture_output=True,
+        command, cwd=cwd, env=environment, text=True, encoding="utf-8", errors="replace", capture_output=True,
         timeout=timeout, check=False,
     )
 
